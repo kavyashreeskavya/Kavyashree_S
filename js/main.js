@@ -21,10 +21,10 @@ const prefersReducedMotion =
   const ctx = canvas.getContext('2d');
   let W, H, particles;
 
-  // Particle configuration — lavender palette to match light theme
+  // Particle configuration — silver/aurora palette for charcoal theme
   const COUNT   = 55;
   const MAX_D   = 130;    // max connection distance in px
-  const COLOURS = ['rgba(139,92,246,', 'rgba(167,139,250,', 'rgba(196,181,253,'];
+  const COLOURS = ['rgba(165,180,252,', 'rgba(103,232,249,', 'rgba(192,197,206,'];
 
   function resize() {
     W = canvas.width  = canvas.offsetWidth;
