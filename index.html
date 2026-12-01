@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kavyashree S — Computer Science and Engineering Student. Building practical software and exploring the edges of technology." />
+  <title>Kavyashree S</title>
+
+  <!-- Fonts: Syne (display) + Inter (body) + Fira Code (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Noise texture overlay (purely decorative) -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- Ambient orbs (decorative background lighting) -->
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+
+      <a href="#home" class="nav-logo" aria-label="Kavyashree S – home">
+        <span class="logo-mark">KS</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#home"           class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about"          class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills"         class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects"       class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#education"      class="nav-link" data-section="education">Education</a></li>
+        <li><a href="#certifications" class="nav-link" data-section="certifications">Certs</a></li>
+        <li><a href="#contact"        class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <!-- Active-link animated indicator (JS-driven) -->
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+
+      <div class="nav-actions">
+        <a href="https://github.com/kavyashreekavya" target="_blank" rel="noopener noreferrer"
+           class="nav-gh-btn" aria-label="GitHub profile">
+          <i class="ri-github-fill"></i>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+  <section class="hero" id="home" aria-label="Introduction">
+
+    <!-- Canvas particle field -->
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+
+      <!-- Left column: text -->
+      <div class="hero-text">
+
+        <div class="hero-eyebrow" aria-hidden="true">
+          <span class="eyebrow-line"></span>
+          <span class="eyebrow-label">Hello, I'm Kavyashree.</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Turning<br />
+          <em>curiosity</em> into code<br />
+          and ideas into<br />
+          <span class="hero-hl">experiences.</span>
+        </h1>
+
+        <p class="hero-body">
+          Second-year Computer Science and Engineering student at PESITM, Shivamogga.
+          I learn by building — currently creating GramaSeve, a multilingual portal
+          that connects rural citizens with government schemes.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="cta-primary">
+            <span>Explore My Work</span>
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+
+          <!-- Opens the PDF in a new tab via Google Drive preview -->
+          <a href="https://drive.google.com/file/d/1YeoQFU5H7LZAzUqJqBVp7IL4jQfP98J2/preview"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="cta-secondary resume-view-btn"
+             aria-label="View resume in a new tab">
+            <i class="ri-eye-line" aria-hidden="true"></i>
+            <span>View Resume</span>
+          </a>
+
+          <!-- Downloads the PDF with a proper filename via JS fetch+blob -->
+          <button type="button"
+                  class="cta-secondary resume-dl-btn"
+                  id="resumeDownloadBtn"
+                  aria-label="Download resume as PDF">
+            <i class="ri-download-2-line" aria-hidden="true"></i>
+            <span>Download</span>
+          </button>
+
+          <a href="https://github.com/kavyashreekavya" target="_blank" rel="noopener noreferrer" class="cta-ghost" aria-label="GitHub">
+            <i class="ri-github-fill" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Scroll cue -->
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <div class="scroll-line"></div>
+          <span>Scroll</span>
+        </div>
+
+      </div>
+
+      <!-- Right column: photo -->
+      <div class="hero-visual">
+
+        <!-- Photo frame -->
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-ring" aria-hidden="true"></div>
+          <div class="hero-photo-ring hero-photo-ring-2" aria-hidden="true"></div>
+          <div class="hero-photo-frame">
+            <img
+              src="assets/kavyashree-photo.jpg"
+              alt="Kavyashree S"
+              class="hero-photo"
+              width="380"
+              height="460"
+              loading="eager"
+              draggable="false"
+            />
+          </div>
+          <!-- Ambient glow behind photo -->
+          <div class="hero-photo-glow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Floating data pills (kept from original) -->
+        <div class="data-pill pill-1">
+          <i class="ri-award-line" aria-hidden="true"></i>
+          <div>
+            <strong>9.05</strong>
+            <span>CGPA</span>
+          </div>
+        </div>
+
+        <div class="data-pill pill-2">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+          <div>
+            <strong>5+</strong>
+            <span>Technologies</span>
+          </div>
+        </div>
+
+        <div class="data-pill pill-3">
+          <i class="ri-global-line" aria-hidden="true"></i>
+          <div>
+            <strong>GramaSeve</strong>
+            <span>Active Project</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: hero (#EDE9FE) → about (#F8F6FF) -->
+  <div class="wave-divider wave-hero-to-about" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C240,80 480,0 720,36 C960,72 1200,8 1440,40 L1440,72 L0,72 Z"
+            fill="#F8F6FF"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ════════════════════════════════════════ -->
+  <section class="section" id="about" aria-label="About me">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">01</span>
+        <h2 class="sec-title">About me</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="about-layout">
+
+        <!-- Left: editorial card -->
+        <div class="about-card reveal">
+          <div class="about-card-bg" aria-hidden="true"></div>
+          <div class="about-card-content">
+            <div class="about-initials" aria-hidden="true">KS</div>
+            <div class="about-stats">
+              <div class="a-stat">
+                <span class="a-stat-num">9.05</span>
+                <span class="a-stat-lbl">CGPA</span>
+              </div>
+              <div class="a-stat-sep"></div>
+              <div class="a-stat">
+                <span class="a-stat-num">2nd</span>
+                <span class="a-stat-lbl">Year</span>
+              </div>
+              <div class="a-stat-sep"></div>
+              <div class="a-stat">
+                <span class="a-stat-num">2029</span>
+                <span class="a-stat-lbl">Graduating</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: editorial text -->
+        <div class="about-body reveal">
+          <p class="about-lead">
+            I'm Kavyashree S — a computer science student with a genuine curiosity
+            about how software shapes the world.
+          </p>
+          <p class="about-text">
+            Currently in my second year at <strong>PES Institute of Technology and Management,
+            Shivamogga</strong>, pursuing a Bachelor of Engineering in Computer Science.
+            My academic record — a <strong>9.05 CGPA</strong> and a 99/100 in Mathematics-II —
+            reflects how seriously I take the fundamentals.
+          </p>
+          <p class="about-text">
+            Outside the classroom, I'm building <strong>GramaSeve</strong>: a multilingual
+            portal that helps rural citizens discover government schemes in their own language.
+            It's the kind of project that taught me more than any textbook — from designing
+            user interfaces with HTML, CSS and JavaScript, to wiring up Node.js and MongoDB
+            on the backend.
+          </p>
+          <p class="about-text">
+            I'm still early in my journey. I write code in C, Python, Java and JavaScript,
+            and I'm learning that the best way to understand technology is to build
+            something real with it.
+          </p>
+
+          <div class="about-tags">
+            <span class="a-tag"><i class="ri-map-pin-2-line"></i> Shivamogga, Karnataka</span>
+            <span class="a-tag"><i class="ri-graduation-cap-line"></i> PESITM</span>
+            <span class="a-tag"><i class="ri-code-line"></i> Web Development</span>
+            <span class="a-tag"><i class="ri-lightbulb-flash-line"></i> Problem Solving</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: about (#F8F6FF) → skills (#F0ECFF) -->
+  <div class="wave-divider wave-about-to-skills" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,32 C360,72 720,0 1080,44 C1260,60 1380,16 1440,32 L1440,72 L0,72 Z"
+            fill="#F0ECFF"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SKILLS
+  ════════════════════════════════════════ -->
+  <section class="section section-tinted" id="skills" aria-label="Technical skills">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">02</span>
+        <h2 class="sec-title">Skills</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+      <p class="skills-disclaimer reveal">
+        Technologies I have learned through coursework and project work.
+        I'm actively growing — these reflect genuine experience, not claimed expertise.
+      </p>
+
+      <div class="skills-columns">
+
+        <div class="skill-col reveal">
+          <div class="skill-col-label">
+            <i class="ri-braces-line" aria-hidden="true"></i>
+            Programming
+          </div>
+          <ul class="skill-list" role="list">
+            <li class="skill-item">
+              <span class="skill-name">C</span>
+              <span class="skill-context">Systems programming, algorithms</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Python</span>
+              <span class="skill-context">Scripting, NPTEL certified</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Java</span>
+              <span class="skill-context">OOP concepts, coursework</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal">
+          <div class="skill-col-label">
+            <i class="ri-layout-3-line" aria-hidden="true"></i>
+            Web Frontend
+          </div>
+          <ul class="skill-list" role="list">
+            <li class="skill-item">
+              <span class="skill-name">HTML</span>
+              <span class="skill-context">Semantic markup, accessibility</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">CSS</span>
+              <span class="skill-context">Responsive layouts, animations</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-context">DOM, interactivity, GramaSeve UI</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal">
+          <div class="skill-col-label">
+            <i class="ri-server-2-line" aria-hidden="true"></i>
+            Backend &amp; Data
+          </div>
+          <ul class="skill-list" role="list">
+            <li class="skill-item">
+              <span class="skill-name">Node.js</span>
+              <span class="skill-context">GramaSeve backend server</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">MongoDB</span>
+              <span class="skill-context">Data storage, GramaSeve</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal">
+          <div class="skill-col-label">
+            <i class="ri-cpu-line" aria-hidden="true"></i>
+            Core CS
+          </div>
+          <ul class="skill-list" role="list">
+            <li class="skill-item">
+              <span class="skill-name">Data Structures &amp; Algorithms</span>
+              <span class="skill-context">Arrays, trees, sorting, searching</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">Object-Oriented Programming</span>
+              <span class="skill-context">Classes, inheritance, design patterns</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-col reveal">
+          <div class="skill-col-label">
+            <i class="ri-tools-line" aria-hidden="true"></i>
+            Tools
+          </div>
+          <ul class="skill-list" role="list">
+            <li class="skill-item">
+              <span class="skill-name">VS Code</span>
+              <span class="skill-context">Primary development editor</span>
+            </li>
+            <li class="skill-item">
+              <span class="skill-name">GitHub</span>
+              <span class="skill-context">Version control, project hosting</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: skills (#F0ECFF) → projects (#F8F6FF) -->
+  <div class="wave-divider wave-skills-to-proj" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,48 C200,8 500,68 800,36 C1100,8 1300,56 1440,32 L1440,72 L0,72 Z"
+            fill="#F8F6FF"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PROJECTS
+  ════════════════════════════════════════ -->
+  <section class="section" id="projects" aria-label="Featured projects">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">03</span>
+        <h2 class="sec-title">Projects</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+    </div>
+
+    <!-- Full-bleed feature block (intentionally outside .container) -->
+    <div class="project-feature reveal">
+      <div class="pf-inner">
+
+        <!-- Left: visual -->
+        <div class="pf-visual">
+          <div class="pf-screen">
+            <div class="pf-screen-bar">
+              <span></span><span></span><span></span>
+              <span class="pf-url">gramaseve.local</span>
+            </div>
+            <div class="pf-screen-body">
+              <svg viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" aria-label="GramaSeve portal interface illustration">
+                <defs>
+                  <linearGradient id="gsg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%"   stop-color="#0d1340"/>
+                    <stop offset="100%" stop-color="#1a0a3d"/>
+                  </linearGradient>
+                  <linearGradient id="gsg2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Background -->
+                <rect width="540" height="340" fill="url(#gsg1)"/>
+
+                <!-- Nav bar -->
+                <rect x="0" y="0" width="540" height="38" fill="#0a0d2a"/>
+                <circle cx="22" cy="19" r="8" fill="#7c3aed" opacity=".9"/>
+                <text x="38" y="24" fill="#c4b5fd" font-family="monospace" font-size="11" font-weight="bold">GramaSeve</text>
+                <rect x="380" y="12" width="50" height="14" rx="7" fill="#7c3aed" opacity=".3"/>
+                <rect x="440" y="12" width="50" height="14" rx="7" fill="#7c3aed" opacity=".3"/>
+                <rect x="500" y="12" width="30" height="14" rx="7" fill="#7c3aed" opacity=".3"/>
+
+                <!-- Language selector tabs -->
+                <rect x="30"  y="52" width="80" height="28" rx="6" fill="url(#gsg2)"/>
+                <text x="70"  y="71" fill="#fff" font-family="monospace" font-size="10" text-anchor="middle">English</text>
+                <rect x="118" y="52" width="80" height="28" rx="6" fill="#1e1456" stroke="#7c3aed" stroke-width="1"/>
+                <text x="158" y="71" fill="#a855f7" font-family="monospace" font-size="10" text-anchor="middle">ಕನ್ನಡ</text>
+                <rect x="206" y="52" width="80" height="28" rx="6" fill="#1e1456" stroke="#7c3aed" stroke-width="1"/>
+                <text x="246" y="71" fill="#a855f7" font-family="monospace" font-size="10" text-anchor="middle">हिंदी</text>
+
+                <!-- Search bar -->
+                <rect x="30" y="96" width="460" height="36" rx="8" fill="#0f1230" stroke="#7c3aed" stroke-width="1"/>
+                <text x="52" y="119" fill="#4a4d6a" font-family="monospace" font-size="11">Search government schemes…</text>
+                <rect x="440" y="102" width="44" height="24" rx="6" fill="url(#gsg2)"/>
+                <text x="462" y="119" fill="#fff" font-family="monospace" font-size="10" text-anchor="middle">Go</text>
+
+                <!-- Scheme cards -->
+                <!-- Card 1 -->
+                <rect x="30"  y="148" width="155" height="82" rx="8" fill="#0f1230" stroke="#7c3aed" stroke-width="1" opacity=".9"/>
+                <rect x="30"  y="148" width="155" height="6"  rx="8" fill="url(#gsg2)"/>
+                <text x="45" y="175" fill="#c4b5fd" font-family="monospace" font-size="9" font-weight="bold">PM Kisan Samman</text>
+                <text x="45" y="190" fill="#6b7280" font-family="monospace" font-size="8">Agriculture · Central</text>
+                <rect x="45" y="200" width="50" height="14" rx="4" fill="#7c3aed" opacity=".3"/>
+                <text x="70" y="211" fill="#a855f7" font-family="monospace" font-size="8" text-anchor="middle">Apply →</text>
+
+                <!-- Card 2 -->
+                <rect x="195" y="148" width="155" height="82" rx="8" fill="#0f1230" stroke="#7c3aed" stroke-width="1" opacity=".9"/>
+                <rect x="195" y="148" width="155" height="6"  rx="8" fill="#818cf8"/>
+                <text x="210" y="175" fill="#c4b5fd" font-family="monospace" font-size="9" font-weight="bold">Ayushman Bharat</text>
+                <text x="210" y="190" fill="#6b7280" font-family="monospace" font-size="8">Health · Central</text>
+                <rect x="210" y="200" width="50" height="14" rx="4" fill="#7c3aed" opacity=".3"/>
+                <text x="235" y="211" fill="#a855f7" font-family="monospace" font-size="8" text-anchor="middle">Apply →</text>
+
+                <!-- Card 3 -->
+                <rect x="360" y="148" width="130" height="82" rx="8" fill="#0f1230" stroke="#7c3aed" stroke-width="1" opacity=".9"/>
+                <rect x="360" y="148" width="130" height="6"  rx="8" fill="#a855f7"/>
+                <text x="375" y="175" fill="#c4b5fd" font-family="monospace" font-size="9" font-weight="bold">PMAY Housing</text>
+                <text x="375" y="190" fill="#6b7280" font-family="monospace" font-size="8">Housing · Central</text>
+                <rect x="375" y="200" width="50" height="14" rx="4" fill="#7c3aed" opacity=".3"/>
+                <text x="400" y="211" fill="#a855f7" font-family="monospace" font-size="8" text-anchor="middle">Apply →</text>
+
+                <!-- Status bar -->
+                <rect x="30" y="248" width="480" height="28" rx="6" fill="#0a0d2a"/>
+                <circle cx="46" cy="262" r="5" fill="#10b981" filter="url(#glow)"/>
+                <text x="58" y="266" fill="#6ee7b7" font-family="monospace" font-size="9">3 schemes found · Language: English</text>
+                <text x="440" y="266" fill="#4a4d6a" font-family="monospace" font-size="9">v0.1-dev</text>
+
+                <!-- Decorative grid lines -->
+                <line x1="0" y1="295" x2="540" y2="295" stroke="#7c3aed" stroke-width=".3" opacity=".3"/>
+                <line x1="0" y1="315" x2="540" y2="315" stroke="#7c3aed" stroke-width=".3" opacity=".2"/>
+                <line x1="0" y1="335" x2="540" y2="335" stroke="#7c3aed" stroke-width=".3" opacity=".1"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Glow behind screen -->
+          <div class="pf-screen-glow" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right: editorial info -->
+        <div class="pf-info">
+          <div class="pf-status">
+            <span class="pf-dot"></span>
+            Active Development
+          </div>
+
+          <h3 class="pf-name">GramaSeve</h3>
+          <p class="pf-tagline">Multilingual Government Scheme Awareness Portal</p>
+
+          <div class="pf-problem">
+            <span class="pf-block-label">The problem</span>
+            <p>
+              Millions of rural citizens miss out on government welfare schemes because
+              information is inaccessible — written only in English, buried in bureaucratic
+              language, or simply unknown to those who need it most.
+            </p>
+          </div>
+
+          <div class="pf-contribution">
+            <span class="pf-block-label">My contribution</span>
+            <p>
+              Designing and building the full portal — the multilingual UI,
+              the scheme search engine, and the Node.js + MongoDB backend that
+              stores and serves scheme data.
+            </p>
+          </div>
+
+          <div class="pf-features-row">
+            <div class="pf-feature">
+              <i class="ri-translate-2" aria-hidden="true"></i>
+              <span>Language selection</span>
+            </div>
+            <div class="pf-feature">
+              <i class="ri-search-2-line" aria-hidden="true"></i>
+              <span>Scheme search</span>
+            </div>
+            <div class="pf-feature">
+              <i class="ri-global-line" aria-hidden="true"></i>
+              <span>Multilingual UI</span>
+            </div>
+          </div>
+
+          <div class="pf-stack">
+            <span class="pf-block-label">Stack</span>
+            <div class="pf-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Node.js</span>
+              <span>MongoDB</span>
+            </div>
+          </div>
+
+          <div class="pf-actions">
+            <a href="https://github.com/kavyashreekavya" target="_blank" rel="noopener noreferrer"
+               class="cta-primary pf-btn">
+              <i class="ri-github-fill" aria-hidden="true"></i>
+              <span>View on GitHub</span>
+            </a>
+            <a href="#" class="cta-secondary pf-btn" title="Live demo — coming soon">
+              <i class="ri-external-link-line" aria-hidden="true"></i>
+              <span>Live Demo</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="projects-footnote">
+        More projects on the way — each one another chance to learn something real.
+      </p>
+    </div>
+  </section>
+
+  <!-- wave: projects (#F8F6FF) → education (#F0ECFF) -->
+  <div class="wave-divider wave-proj-to-edu" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,24 C300,64 600,8 900,48 C1100,72 1300,20 1440,44 L1440,72 L0,72 Z"
+            fill="#F0ECFF"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       EDUCATION & ACHIEVEMENTS
+  ════════════════════════════════════════ -->
+  <section class="section section-tinted" id="education" aria-label="Education and achievements">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">04</span>
+        <h2 class="sec-title">Education</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="edu-layout">
+
+        <!-- Education card -->
+        <div class="edu-main reveal">
+          <div class="edu-year-badge">2023 — 2027</div>
+          <h3 class="edu-degree">Bachelor of Engineering</h3>
+          <p class="edu-field">Computer Science and Engineering</p>
+          <p class="edu-college">
+            <i class="ri-building-4-line" aria-hidden="true"></i>
+            PES Institute of Technology and Management, Shivamogga
+          </p>
+          <div class="edu-meta-row">
+            <span><i class="ri-time-line" aria-hidden="true"></i> 2nd Year · 3rd Semester</span>
+            <span class="edu-status-badge">Ongoing</span>
+          </div>
+          <div class="edu-cgpa-block">
+            <div class="cgpa-figure">
+              <span class="cgpa-big">9.05</span>
+              <span class="cgpa-label">CGPA</span>
+            </div>
+            <div class="cgpa-track" role="img" aria-label="CGPA bar showing 9.05 out of 10">
+              <div class="cgpa-progress" data-width="90.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements column -->
+        <div class="achievements-col">
+          <h3 class="ach-heading">Highlights</h3>
+
+          <div class="ach-item reveal">
+            <div class="ach-icon"><i class="ri-medal-2-line" aria-hidden="true"></i></div>
+            <div class="ach-body">
+              <strong>99 / 100</strong>
+              <p>Mathematics-II · VTU · 2nd Semester</p>
+            </div>
+          </div>
+
+          <div class="ach-item reveal">
+            <div class="ach-icon"><i class="ri-award-line" aria-hidden="true"></i></div>
+            <div class="ach-body">
+              <strong>NPTEL Elite Certificate</strong>
+              <p>The Joy of Computing Using Python</p>
+            </div>
+          </div>
+
+          <div class="ach-item reveal">
+            <div class="ach-icon"><i class="ri-star-line" aria-hidden="true"></i></div>
+            <div class="ach-body">
+              <strong>9.05 CGPA</strong>
+              <p>Consistent academic performance, B.E. CSE</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: education (#F0ECFF) → certifications (#F8F6FF) -->
+  <div class="wave-divider wave-edu-to-cert" aria-hidden="true">
+    <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,56 C240,16 480,72 720,36 C960,0 1200,60 1440,28 L1440,72 L0,72 Z"
+            fill="#F8F6FF"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CERTIFICATIONS
+  ════════════════════════════════════════ -->
+  <section class="section" id="certifications" aria-label="Certifications">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">05</span>
+        <h2 class="sec-title">Certifications</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+      <!-- Technical certs -->
+      <h3 class="certs-subhead">Technical</h3>
+      <div class="certs-row">
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#f59e0b">
+              <i class="ri-award-fill" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier elite">Elite</span>
+          </div>
+          <!-- Space for certificate image: add <img src="assets/cert-nptel.jpg" alt="NPTEL certificate"> here -->
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>The Joy of Computing Using Python</h4>
+          <p class="cert-org">NPTEL</p>
+          <p class="cert-score">Score: 65 / 100</p>
+        </div>
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#3b82f6">
+              <i class="ri-robot-line" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Completed</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Introduction to AI</h4>
+          <p class="cert-org">Simplilearn</p>
+        </div>
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#8b5cf6">
+              <i class="ri-sparkling-2-line" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Passed</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Generative AI Literacy</h4>
+          <p class="cert-org">Simplilearn · SkillQuest</p>
+        </div>
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#10b981">
+              <i class="ri-computer-line" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Completed</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Office Automation</h4>
+          <p class="cert-org">KSEAB</p>
+          <p class="cert-score">Score: 153 / 200</p>
+        </div>
+
+      </div>
+
+      <!-- Additional certs -->
+      <h3 class="certs-subhead" style="margin-top:3.5rem">Additional</h3>
+      <div class="certs-row">
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#ef4444">
+              <i class="ri-heart-pulse-line" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Level 3</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Red Cross Examination</h4>
+          <p class="cert-org">Indian Red Cross Society</p>
+        </div>
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#f97316">
+              <i class="ri-translate-2" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Completed</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Hindi — Prathamic</h4>
+          <p class="cert-org">Dakshina Bharat Hindi Prachar Sabha, Madras</p>
+          <p class="cert-score">Score: 86 / 100</p>
+        </div>
+
+        <div class="cert-tile reveal">
+          <div class="cert-tile-top">
+            <div class="cert-icon-wrap" style="--ci:#f97316">
+              <i class="ri-translate-2" aria-hidden="true"></i>
+            </div>
+            <span class="cert-tier done">Completed</span>
+          </div>
+          <div class="cert-img-placeholder" aria-label="Certificate image placeholder">
+            <i class="ri-image-line"></i>
+            <span>Add certificate image</span>
+          </div>
+          <h4>Hindi — Madhyama</h4>
+          <p class="cert-org">Dakshina Bharat Hindi Prachar Sabha, Madras</p>
+          <p class="cert-score">Score: 176 / 200</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- wave: certifications (#F8F6FF) → contact (deep purple) -->
+  <div class="wave-divider wave-cert-to-contact" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C180,80 420,0 720,40 C1020,80 1260,10 1440,40 L1440,80 L0,80 Z"
+            fill="#3B0764"/>
+    </svg>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT
+  ════════════════════════════════════════ -->
+  <section class="section section-tinted" id="contact" aria-label="Contact">
+    <div class="container">
+
+      <header class="sec-header">
+        <span class="sec-num" aria-hidden="true">06</span>
+        <h2 class="sec-title">Contact</h2>
+        <div class="sec-rule" aria-hidden="true"></div>
+      </header>
+
+      <div class="contact-layout">
+
+        <!-- Left: editorial message -->
+        <div class="contact-editorial reveal">
+          <h3 class="contact-headline">
+            Let's start<br />a conversation.
+          </h3>
+          <p class="contact-body">
+            Whether you're a fellow student, a developer, or someone interested in
+            collaborating — I'd love to hear from you. I'm always open to learning
+            something new.
+          </p>
+
+          <div class="contact-channels">
+            <a href="https://github.com/kavyashreekavya" target="_blank" rel="noopener noreferrer"
+               class="channel-link">
+              <div class="channel-icon"><i class="ri-github-fill" aria-hidden="true"></i></div>
+              <div>
+                <span class="channel-label">GitHub</span>
+                <span class="channel-value">github.com/kavyashreekavya</span>
+              </div>
+              <i class="ri-arrow-right-up-line channel-arrow" aria-hidden="true"></i>
+            </a>
+
+            <a href="mailto:kavyashreeskavya607@gmail.com" class="channel-link">
+              <div class="channel-icon"><i class="ri-mail-send-line" aria-hidden="true"></i></div>
+              <div>
+                <span class="channel-label">Email</span>
+                <span class="channel-value">kavyashreeskavya607@gmail.com</span>
+              </div>
+              <i class="ri-arrow-right-up-line channel-arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <form class="contact-form" id="contactForm" novalidate aria-label="Send a message">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+              <span class="form-err" id="nameError" role="alert" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+              <span class="form-err" id="emailError" role="alert" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+            <span class="form-err" id="subjectError" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here…" required></textarea>
+            <span class="form-err" id="messageError" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="form-submit">
+            <span>Send Message</span>
+            <i class="ri-send-plane-2-line" aria-hidden="true"></i>
+          </button>
+
+          <p class="form-success" id="formSuccess" style="display:none;" role="status">
+            <i class="ri-checkbox-circle-line" aria-hidden="true"></i>
+            Message received! Connect Formspree or a backend to route this to your inbox.
+          </p>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <a href="#home" class="footer-logo" aria-label="Back to top — Kavyashree S">
+          <span class="logo-mark">KS</span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
+          <a href="#certifications">Certs</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="https://github.com/kavyashreekavya" target="_blank" rel="noopener noreferrer"
+           class="footer-gh" aria-label="GitHub profile">
+          <i class="ri-github-fill" aria-hidden="true"></i>
+        </a>
+
+      </div>
+
+      <div class="footer-rule" aria-hidden="true"></div>
+
+      <p class="footer-copy">
+        Designed and developed by <span class="footer-name">Kavyashree S</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-top" id="backTop" aria-label="Scroll back to top">
+    <i class="ri-arrow-up-line" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
